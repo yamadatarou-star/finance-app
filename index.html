@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホの画面幅に合わせて表示するための設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>バイト家計簿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== ホームタブ（いまは準備中） ===== -->
+    <section class="screen is-active" id="screen-home">
+      <h1 class="screen-title">ホーム</h1>
+      <div class="card">
+        <p class="placeholder">準備中</p>
+      </div>
+    </section>
+
+    <!-- ===== 記録タブ ===== -->
+    <section class="screen" id="screen-records">
+      <h1 class="screen-title">記録</h1>
+
+      <!-- 記録の追加フォーム -->
+      <div class="card">
+        <h2 class="card-title">記録を追加</h2>
+        <form id="record-form" novalidate>
+          <label class="field">
+            <span class="field-label">日付</span>
+            <input type="date" id="input-date" class="input" required>
+          </label>
+
+          <!-- 種類（収入／支出／貯金）の切り替えボタン -->
+          <div class="field">
+            <span class="field-label">種類</span>
+            <div class="type-switch" role="radiogroup" aria-label="種類">
+              <button type="button" class="type-btn is-selected" data-type="income" role="radio" aria-checked="true">収入</button>
+              <button type="button" class="type-btn" data-type="expense" role="radio" aria-checked="false">支出</button>
+              <button type="button" class="type-btn" data-type="saving" role="radio" aria-checked="false">貯金</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="field-label">金額</span>
+            <input type="number" id="input-amount" class="input" placeholder="金額（円）" inputmode="numeric" min="1" step="1">
+          </label>
+
+          <label class="field">
+            <span class="field-label">メモ</span>
+            <input type="text" id="input-memo" class="input" placeholder="メモ（例：コンビニ）" maxlength="50">
+          </label>
+
+          <!-- エラーメッセージ（ふだんは空） -->
+          <p class="error-message" id="error-message" role="alert"></p>
+
+          <button type="submit" class="primary-btn">追加する</button>
+        </form>
+      </div>
+
+      <!-- 記録の一覧 -->
+      <div class="card">
+        <h2 class="card-title">記録の一覧</h2>
+        <ul class="record-list" id="record-list"></ul>
+        <p class="empty-message" id="empty-message">まだ記録がありません</p>
+      </div>
+    </section>
+
+    <!-- ===== 目標タブ（いまは準備中） ===== -->
+    <section class="screen" id="screen-goal">
+      <h1 class="screen-title">目標</h1>
+      <div class="card">
+        <p class="placeholder">準備中</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== 下タブ =====
+       タブを増やすときは、ここに button を1つ足し、上に section を1つ足すだけでOK -->
+  <nav class="tab-bar">
+    <button type="button" class="tab-btn is-active" data-screen="screen-home">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">ホーム</span>
+    </button>
+    <button type="button" class="tab-btn" data-screen="screen-records">
+      <span class="tab-icon">📋</span>
+      <span class="tab-label">記録</span>
+    </button>
+    <button type="button" class="tab-btn" data-screen="screen-goal">
+      <span class="tab-icon">🎯</span>
+      <span class="tab-label">目標</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
