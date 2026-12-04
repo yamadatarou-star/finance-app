@@ -2,6 +2,7 @@
 
 // localStorage に保存するときの名前（キー）
 const RECORDS_KEY = 'records';
+const SETTINGS_KEY = 'settings';
 
 // 種類ごとの表示のしかた
 const TYPE_LABELS = {
@@ -18,6 +19,9 @@ let selectedType = 'income';
 
 // 記録の一覧（ページを開いたときに localStorage から読み込む）
 let records = loadRecords();
+
+// 目標の設定（まだ保存されていなければ null）
+let settings = loadSettings();
 
 // ===== 画面の部品を取り出しておく =====
 const tabButtons = document.querySelectorAll('.tab-btn');
@@ -40,6 +44,15 @@ const totalsAll = document.getElementById('totals-all');
 const recentList = document.getElementById('recent-list');
 const recentEmptyMessage = document.getElementById('recent-empty-message');
 const fabAdd = document.getElementById('fab-add');
+const goalCard = document.getElementById('goal-card');
+
+// 目標タブの部品
+const settingsForm = document.getElementById('settings-form');
+const inputGoal = document.getElementById('input-goal');
+const inputWage = document.getElementById('input-wage');
+const inputInitial = document.getElementById('input-initial');
+const settingsError = document.getElementById('settings-error');
+const settingsSuccess = document.getElementById('settings-success');
 
 // ===== 保存と読み込み =====
 
@@ -62,6 +75,30 @@ function loadRecords() {
 // localStorage に記録を保存する
 function saveRecords() {
   localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+}
+
+// localStorage から目標の設定を読み込む（なければ null）
+function loadSettings() {
+  const saved = localStorage.getItem(SETTINGS_KEY);
+  if (!saved) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(saved);
+    // 3つの値がそろっていて、正しい数になっているときだけ使う
+    const isValid = parsed
+      && Number.isInteger(parsed.goalAmount) && parsed.goalAmount >= 1
+      && Number.isInteger(parsed.hourlyWage) && parsed.hourlyWage >= 1
+      && Number.isInteger(parsed.initialSavings) && parsed.initialSavings >= 0;
+    return isValid ? parsed : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// localStorage に目標の設定を保存する
+function saveSettings() {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
 // ===== 便利な関数 =====
@@ -138,6 +175,29 @@ function calcTotals(list) {
     expense: expense,
     saving: saving,
     available: income - expense - saving
+  };
+}
+
+// ===== 貯金目標の計算 =====
+
+// 目標まであと何時間かなどを計算する
+// 現在の貯金額 = 最初の貯金額 ＋「貯金」記録の合計（全期間）
+// 必要労働時間 = （目標金額 − 現在の貯金額）÷ 時給（小数は切り上げ）
+function calcGoal(currentSettings) {
+  const savingTotal = calcTotals(records).saving;
+  const currentSavings = currentSettings.initialSavings + savingTotal;
+  const remaining = currentSettings.goalAmount - currentSavings;
+  const isAchieved = remaining <= 0;
+  const hours = isAchieved ? 0 : Math.ceil(remaining / currentSettings.hourlyWage);
+  // 進み具合（0〜1）。目標を超えても1までにする
+  const progress = Math.min(currentSavings / currentSettings.goalAmount, 1);
+
+  return {
+    currentSavings: currentSavings,
+    remaining: remaining,
+    isAchieved: isAchieved,
+    hours: hours,
+    progress: progress
   };
 }
 
@@ -235,6 +295,58 @@ recordForm.addEventListener('submit', (event) => {
   inputMemo.value = '';
 });
 
+// ===== 目標の設定の保存 =====
+
+// 目標タブの入力欄に、保存されている値を入れる
+function fillSettingsForm() {
+  if (settings) {
+    inputGoal.value = settings.goalAmount;
+    inputWage.value = settings.hourlyWage;
+    inputInitial.value = settings.initialSavings;
+  }
+}
+
+settingsForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  settingsSuccess.textContent = '';
+
+  const goalText = inputGoal.value.trim();
+  const wageText = inputWage.value.trim();
+  const initialText = inputInitial.value.trim();
+  const goalAmount = Number(goalText);
+  const hourlyWage = Number(wageText);
+  // 最初の貯金額は空なら0円とみなす
+  const initialSavings = initialText === '' ? 0 : Number(initialText);
+
+  // 入力のチェック
+  if (goalText === '' || !Number.isInteger(goalAmount) || goalAmount < 1) {
+    settingsError.textContent = '貯金目標金額は1円以上の整数で入力してください';
+    return;
+  }
+  if (wageText === '' || !Number.isInteger(hourlyWage) || hourlyWage < 1) {
+    settingsError.textContent = '時給は1円以上の整数で入力してください';
+    return;
+  }
+  if (!Number.isInteger(initialSavings) || initialSavings < 0) {
+    settingsError.textContent = '最初の貯金額は0円以上の整数で入力してください';
+    return;
+  }
+
+  settingsError.textContent = '';
+
+  // CLAUDE.md「2-4. データの形」のとおりの形で保存する
+  settings = {
+    goalAmount: goalAmount,
+    hourlyWage: hourlyWage,
+    initialSavings: initialSavings
+  };
+  saveSettings();
+  fillSettingsForm();
+  renderHome();
+
+  settingsSuccess.textContent = '保存しました';
+});
+
 // ===== 記録の削除 =====
 
 function deleteRecord(id) {
@@ -308,6 +420,86 @@ function renderTotals(container, totals) {
   });
 }
 
+// ホームの貯金目標カードを表示する
+function renderGoalCard() {
+  goalCard.innerHTML = '';
+
+  const title = document.createElement('p');
+  title.className = 'goal-card-title';
+  title.textContent = '貯金目標';
+  goalCard.appendChild(title);
+
+  // まだ目標を設定していないとき
+  if (!settings) {
+    const message = document.createElement('p');
+    message.className = 'goal-empty';
+    message.textContent = '目標タブで設定してください';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'goal-link-btn';
+    button.textContent = '目標を設定する';
+    button.addEventListener('click', () => {
+      showScreen('screen-goal');
+    });
+
+    goalCard.append(message, button);
+    return;
+  }
+
+  const goal = calcGoal(settings);
+
+  if (goal.isAchieved) {
+    // すでに目標を達成しているとき
+    const achieved = document.createElement('p');
+    achieved.className = 'goal-achieved';
+    achieved.textContent = '目標達成！';
+    goalCard.appendChild(achieved);
+  } else {
+    // 「目標まで あと」「48 時間 : 62,000円」
+    const lead = document.createElement('p');
+    lead.className = 'goal-lead';
+    lead.textContent = '目標まで あと';
+
+    const main = document.createElement('p');
+    main.className = 'goal-main';
+
+    const hoursEl = document.createElement('span');
+    hoursEl.className = 'goal-hours';
+    hoursEl.textContent = formatNumber(goal.hours);
+
+    const hoursUnit = document.createElement('span');
+    hoursUnit.className = 'goal-hours-unit';
+    hoursUnit.textContent = ' 時間';
+
+    const remainingEl = document.createElement('span');
+    remainingEl.className = 'goal-remaining';
+    remainingEl.textContent = ` : ${formatNumber(goal.remaining)}円`;
+
+    main.append(hoursEl, hoursUnit, remainingEl);
+    goalCard.append(lead, main);
+  }
+
+  // 進み具合のバー
+  const progress = document.createElement('div');
+  progress.className = 'progress';
+  const bar = document.createElement('div');
+  bar.className = 'progress-bar';
+  bar.style.width = `${goal.progress * 100}%`;
+  progress.appendChild(bar);
+
+  // 「現在の貯金 ○円」「目標 ○円」
+  const footer = document.createElement('div');
+  footer.className = 'goal-footer';
+  const currentEl = document.createElement('span');
+  currentEl.textContent = `現在の貯金 ${formatNumber(goal.currentSavings)}円`;
+  const targetEl = document.createElement('span');
+  targetEl.textContent = `目標 ${formatNumber(settings.goalAmount)}円`;
+  footer.append(currentEl, targetEl);
+
+  goalCard.append(progress, footer);
+}
+
 // 記録タブの一覧を表示する
 function renderRecords() {
   const sorted = getSortedRecords();
@@ -328,6 +520,8 @@ function renderHome() {
   // 今月を「YYYY-MM」の形で取り出す（例："2026-12"）
   const thisMonth = today.slice(0, 7);
   const monthNumber = Number(today.slice(5, 7));
+
+  renderGoalCard();
 
   monthTitle.textContent = `今月（${monthNumber}月）の合計`;
 
@@ -355,4 +549,5 @@ function renderAll() {
 
 // ===== ページを開いたときの準備 =====
 inputDate.value = getTodayString();
+fillSettingsForm();
 renderAll();

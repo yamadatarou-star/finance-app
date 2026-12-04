@@ -72,6 +72,157 @@ body {
   color: var(--color-sub);
 }
 
+/* ===== ホーム：貯金目標カード ===== */
+.goal-card {
+  margin-bottom: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.goal-card-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.goal-lead {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* 「48 時間 : 62,000円」の部分 */
+.goal-main {
+  margin: 0 0 12px;
+  text-align: center;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.goal-hours {
+  font-size: 44px;
+}
+
+.goal-hours-unit {
+  font-size: 28px;
+}
+
+.goal-remaining {
+  font-size: 20px;
+}
+
+/* 目標達成のとき */
+.goal-achieved {
+  margin: 8px 0 12px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* 進み具合のバー */
+.progress {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.goal-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.95;
+}
+
+/* まだ目標を設定していないとき */
+.goal-empty {
+  margin: 8px 0 12px;
+  text-align: center;
+}
+
+.goal-link-btn {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ===== 目標タブ ===== */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef0f4;
+}
+
+.setting-label {
+  flex-shrink: 0;
+}
+
+.setting-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 55%;
+  max-width: 200px;
+}
+
+.setting-input {
+  text-align: right;
+}
+
+.unit {
+  flex-shrink: 0;
+  color: var(--color-sub);
+}
+
+/* 設定の最後の行の下にすき間をあける */
+#settings-form .setting-row:last-of-type {
+  margin-bottom: 16px;
+}
+
+.success-message {
+  margin: 0 0 12px;
+  color: var(--color-income);
+  font-size: 14px;
+}
+
+.success-message:empty {
+  display: none;
+}
+
+/* 計算のしかたの説明 */
+.note p {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--color-sub);
+}
+
+.note p:last-child {
+  margin-bottom: 0;
+}
+
 /* ===== ホーム：合計（4つ横並び） ===== */
 .totals {
   display: grid;

@@ -14,6 +14,9 @@
     <section class="screen is-active" id="screen-home">
       <h1 class="screen-title">ホーム</h1>
 
+      <!-- 貯金目標カード（中身は app.js で作る） -->
+      <div class="goal-card" id="goal-card"></div>
+
       <!-- 今月の合計（「○月」の部分は app.js で入れる） -->
       <div class="card">
         <h2 class="card-title" id="month-title">今月の合計</h2>
@@ -85,11 +88,47 @@
       </div>
     </section>
 
-    <!-- ===== 目標タブ（いまは準備中） ===== -->
+    <!-- ===== 目標タブ ===== -->
     <section class="screen" id="screen-goal">
       <h1 class="screen-title">目標</h1>
+
       <div class="card">
-        <p class="placeholder">準備中</p>
+        <h2 class="card-title">目標の設定</h2>
+        <form id="settings-form" novalidate>
+          <label class="setting-row">
+            <span class="setting-label">貯金目標金額</span>
+            <span class="setting-input-wrap">
+              <input type="number" id="input-goal" class="input setting-input" inputmode="numeric" min="1" step="1" placeholder="100000">
+              <span class="unit">円</span>
+            </span>
+          </label>
+          <label class="setting-row">
+            <span class="setting-label">自分の時給</span>
+            <span class="setting-input-wrap">
+              <input type="number" id="input-wage" class="input setting-input" inputmode="numeric" min="1" step="1" placeholder="1300">
+              <span class="unit">円</span>
+            </span>
+          </label>
+          <label class="setting-row">
+            <span class="setting-label">最初の貯金額</span>
+            <span class="setting-input-wrap">
+              <input type="number" id="input-initial" class="input setting-input" inputmode="numeric" min="0" step="1" placeholder="0">
+              <span class="unit">円</span>
+            </span>
+          </label>
+
+          <!-- エラーメッセージと、保存できたときのメッセージ -->
+          <p class="error-message" id="settings-error" role="alert"></p>
+          <p class="success-message" id="settings-success" role="status"></p>
+
+          <button type="submit" class="primary-btn">保存する</button>
+        </form>
+      </div>
+
+      <!-- 計算のしかたの説明 -->
+      <div class="card note">
+        <p>現在の貯金 ＝ 最初の貯金額 ＋「貯金」記録の合計</p>
+        <p>あと何時間 ＝（目標 − 現在の貯金）÷ 時給（小数は切り上げ）</p>
       </div>
     </section>
 
