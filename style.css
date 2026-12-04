@@ -316,6 +316,21 @@ body {
   font-family: inherit;
 }
 
+/* iPhone の Safari では、日付の入力欄が独自の最低幅を持っていて右にはみ出すため、
+   見た目の独自設定を外して、ほかの入力欄と同じ幅におさめる */
+input[type="date"].input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 独自設定を外すと iPhone では日付が中央寄せになるので、左寄せに戻す */
+input[type="date"].input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
 .input:focus {
   outline: none;
   border-color: var(--color-primary);
