@@ -72,6 +72,73 @@ body {
   color: var(--color-sub);
 }
 
+/* ===== ホーム：合計（4つ横並び） ===== */
+.totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.total-label {
+  display: block;
+  font-size: 13px;
+  color: var(--color-sub);
+}
+
+.total-value {
+  display: block;
+  font-weight: bold;
+  /* 画面が狭いスマホでは少し小さくして、桁が多くてもはみ出さないようにする */
+  font-size: clamp(14px, 4.2vw, 18px);
+  white-space: nowrap;
+}
+
+.total-value.income {
+  color: var(--color-income);
+}
+
+.total-value.expense {
+  color: var(--color-expense);
+}
+
+.total-value.saving {
+  color: var(--color-saving);
+}
+
+/* 使えるお金がマイナスのときは赤にする */
+.total-value.negative {
+  color: var(--color-expense);
+}
+
+/* ===== ホーム：右下の「＋」ボタン ===== */
+.fab {
+  position: fixed;
+  /* 下タブの少し上に置く */
+  bottom: calc(var(--tab-height) + 16px + env(safe-area-inset-bottom));
+  /* PCで開いたときも、画面中央の480pxの枠の右下に来るようにする */
+  right: max(16px, calc(50% - 240px + 16px));
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+.fab:active {
+  opacity: 0.85;
+}
+
+/* 「＋」ボタンが最後の記録に重ならないよう、ホームだけ下の余白を広げる */
+#screen-home {
+  padding-bottom: 72px;
+}
+
 /* ===== フォーム ===== */
 .field {
   display: block;

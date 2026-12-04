@@ -10,12 +10,31 @@
 <body>
   <div class="app">
 
-    <!-- ===== ホームタブ（いまは準備中） ===== -->
+    <!-- ===== ホームタブ ===== -->
     <section class="screen is-active" id="screen-home">
       <h1 class="screen-title">ホーム</h1>
+
+      <!-- 今月の合計（「○月」の部分は app.js で入れる） -->
       <div class="card">
-        <p class="placeholder">準備中</p>
+        <h2 class="card-title" id="month-title">今月の合計</h2>
+        <div class="totals" id="totals-month"></div>
       </div>
+
+      <!-- 全期間の合計 -->
+      <div class="card">
+        <h2 class="card-title">全期間の合計</h2>
+        <div class="totals" id="totals-all"></div>
+      </div>
+
+      <!-- 最近の記録（3件） -->
+      <div class="card">
+        <h2 class="card-title">最近の記録（3件）</h2>
+        <ul class="record-list" id="recent-list"></ul>
+        <p class="empty-message" id="recent-empty-message">まだ記録がありません</p>
+      </div>
+
+      <!-- 右下の「＋」ボタン（記録タブへ移動） -->
+      <button type="button" class="fab" id="fab-add" aria-label="記録を追加する">＋</button>
     </section>
 
     <!-- ===== 記録タブ ===== -->
