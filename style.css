@@ -479,6 +479,138 @@ input[type="date"].input::-webkit-date-and-time-value {
   font-size: 14px;
 }
 
+/* ===== カレンダー ===== */
+
+/* マスの幅を広くとるため、カレンダーのカードだけ左右の余白を小さくする */
+.calendar-card {
+  padding: 12px 8px;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cal-month {
+  margin: 0;
+  font-size: 17px;
+}
+
+.cal-nav-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--color-primary);
+  font-size: 18px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cal-nav-btn:active {
+  background: #eff6ff;
+}
+
+/* 曜日の見出しと日付のマスは、どちらも7列に並べる */
+.cal-weekdays,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.cal-weekdays {
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-sub);
+}
+
+.sun {
+  color: var(--color-expense);
+}
+
+.sat {
+  color: var(--color-saving);
+}
+
+/* 日付のマス1つ分 */
+.cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 中身が多くてもマスの幅が広がらないようにする */
+  min-width: 0;
+  min-height: 60px;
+  padding: 4px 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 日付の数字 */
+.cal-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+
+.cal-day.sun .cal-date {
+  color: var(--color-expense);
+}
+
+.cal-day.sat .cal-date {
+  color: var(--color-saving);
+}
+
+/* 今日は数字を青い丸で囲む */
+.cal-day.is-today .cal-date {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 選んでいる日は、マス全体に色を付ける */
+.cal-day.is-selected {
+  background: #eff6ff;
+  border-color: var(--color-primary);
+}
+
+/* マスの中の金額（収入・支出） */
+.cal-amount {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* 桁が多いときは、もう少し小さくする */
+.cal-amount.is-long {
+  font-size: 8.5px;
+}
+
+.cal-amount.income {
+  color: var(--color-income);
+}
+
+.cal-amount.expense {
+  color: var(--color-expense);
+}
+
 /* ===== 下タブ ===== */
 .tab-bar {
   position: fixed;

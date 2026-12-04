@@ -88,6 +88,41 @@
       </div>
     </section>
 
+    <!-- ===== カレンダータブ ===== -->
+    <section class="screen" id="screen-calendar">
+      <h1 class="screen-title">カレンダー</h1>
+
+      <div class="card calendar-card">
+        <!-- 月の切り替え（「2026年12月」の部分は app.js で入れる） -->
+        <div class="cal-header">
+          <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="前の月">＜</button>
+          <h2 class="cal-month" id="cal-month"></h2>
+          <button type="button" class="cal-nav-btn" id="cal-next" aria-label="次の月">＞</button>
+        </div>
+
+        <!-- 曜日の見出し（日曜始まり） -->
+        <div class="cal-weekdays">
+          <span class="sun">日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span class="sat">土</span>
+        </div>
+
+        <!-- 日付のマス（app.js で作る） -->
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+
+      <!-- 選んだ日の記録 -->
+      <div class="card">
+        <h2 class="card-title" id="day-title"></h2>
+        <ul class="record-list" id="day-list"></ul>
+        <p class="empty-message" id="day-empty-message">この日の記録はありません</p>
+      </div>
+    </section>
+
     <!-- ===== 目標タブ ===== -->
     <section class="screen" id="screen-goal">
       <h1 class="screen-title">目標</h1>
@@ -144,6 +179,10 @@
     <button type="button" class="tab-btn" data-screen="screen-records">
       <span class="tab-icon">📋</span>
       <span class="tab-label">記録</span>
+    </button>
+    <button type="button" class="tab-btn" data-screen="screen-calendar">
+      <span class="tab-icon">📅</span>
+      <span class="tab-label">カレンダー</span>
     </button>
     <button type="button" class="tab-btn" data-screen="screen-goal">
       <span class="tab-icon">🎯</span>
