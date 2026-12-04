@@ -93,7 +93,7 @@ finance-app/
 ├── .gitignore   … GitHub に送らないファイル・フォルダのリスト
 └── CLAUDE.md    … このファイル
 ```
-※ 実際のフォルダ名・リポジトリ名は `finace-app`
+※ PCの実際のフォルダ名は `finace-app`。GitHub のリポジトリ名は `finance-app`（2026-12-04 に変更）
 
 ## 5. よく使うコマンド・確認方法
 - 動作確認：`index.html` をブラウザ（Chrome または Edge）でダブルクリックして開く
